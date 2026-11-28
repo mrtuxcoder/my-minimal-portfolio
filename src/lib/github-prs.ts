@@ -21,11 +21,29 @@ export interface GitHubIssueSearchItem {
   };
 }
 
+export const HIDDEN_PR_NUMBERS = new Set([23485]);
+
+export function isHiddenPR(item: { html_url?: string; number?: number }): boolean {
+  if (item.number && HIDDEN_PR_NUMBERS.has(item.number)) {
+    return true;
+  }
+  if (item.html_url && item.html_url.includes("meshery/meshery/pull/23485")) {
+    return true;
+  }
+  return false;
+}
+
 export const fallbackRepositories: RepositoryGroup[] = [
   {
     name: "meshery/meshkit",
     repoUrl: "https://github.com/meshery/meshkit",
     pullRequests: [
+      {
+        number: 1180,
+        title: "[utils/broadcast] Make Broadcaster.Close() idempotent and prevent post-close deadlocks",
+        url: "https://github.com/meshery/meshkit/pull/1180",
+        mergedAt: "2026-11-17T17:56:00Z",
+      },
       {
         number: 1177,
         title: "[utils/broadcast] test: add unit tests for broadcaster lifecycle and concurrency",
@@ -43,18 +61,6 @@ export const fallbackRepositories: RepositoryGroup[] = [
         title: "[ArtifactHub] Add exponential backoff retry for 429 and 5xx responses",
         url: "https://github.com/meshery/meshkit/pull/1167",
         mergedAt: "2026-11-14T08:27:01Z",
-      },
-    ],
-  },
-  {
-    name: "meshery/meshery",
-    repoUrl: "https://github.com/meshery/meshery",
-    pullRequests: [
-      {
-        number: 23485,
-        title: "Add Guganraj Rengaraju's introduction to meetings",
-        url: "https://github.com/meshery/meshery/pull/23485",
-        mergedAt: "2026-11-13T15:05:12Z",
       },
     ],
   },
@@ -115,6 +121,8 @@ export function parseGitHubIssuesToRepositories(items: GitHubIssueSearchItem[]):
   const repoMap = new Map<string, RepositoryGroup>();
 
   for (const item of items) {
+    if (isHiddenPR(item)) continue;
+
     const match = item.html_url.match(
       /https:\/\/github\.com\/([^/]+)\/([^/]+)\/pull\/(\d+)/
     );
