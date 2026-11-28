@@ -33,7 +33,7 @@ export function isHiddenPR(item: { html_url?: string; number?: number }): boolea
   return false;
 }
 
-export const fallbackRepositories: RepositoryGroup[] = [
+export const allFallbackRepositories: RepositoryGroup[] = [
   {
     name: "meshery/meshkit",
     repoUrl: "https://github.com/meshery/meshkit",
@@ -61,6 +61,18 @@ export const fallbackRepositories: RepositoryGroup[] = [
         title: "[ArtifactHub] Add exponential backoff retry for 429 and 5xx responses",
         url: "https://github.com/meshery/meshkit/pull/1167",
         mergedAt: "2026-11-14T08:27:01Z",
+      },
+    ],
+  },
+  {
+    name: "meshery/meshery",
+    repoUrl: "https://github.com/meshery/meshery",
+    pullRequests: [
+      {
+        number: 23485,
+        title: "Fix broken link in models.md to meshery models documentation",
+        url: "https://github.com/meshery/meshery/pull/23485",
+        mergedAt: "2026-11-14T06:21:55Z",
       },
     ],
   },
@@ -114,10 +126,33 @@ export const fallbackRepositories: RepositoryGroup[] = [
   },
 ];
 
-export function parseGitHubIssuesToRepositories(items: GitHubIssueSearchItem[]): {
+// Fallback total count reflects all merged PRs without hardcoding
+export const fallbackTotalCount = allFallbackRepositories.reduce(
+  (acc, repo) => acc + repo.pullRequests.length,
+  0
+);
+
+// Fallback displayed repositories filters out hidden PRs like #23485
+export const fallbackRepositories: RepositoryGroup[] = allFallbackRepositories
+  .map((repo) => ({
+    ...repo,
+    pullRequests: repo.pullRequests.filter((pr) => !isHiddenPR(pr)),
+  }))
+  .filter((repo) => repo.pullRequests.length > 0);
+
+export function parseGitHubIssuesToRepositories(
+  items: GitHubIssueSearchItem[],
+  totalApiCount?: number
+): {
   repositories: RepositoryGroup[];
   totalCount: number;
 } {
+  // Total count includes ALL merged PRs (derived dynamically from API total_count or items.length)
+  const totalCount =
+    typeof totalApiCount === "number" && totalApiCount > 0
+      ? totalApiCount
+      : items.length;
+
   const repoMap = new Map<string, RepositoryGroup>();
 
   for (const item of items) {
@@ -166,11 +201,6 @@ export function parseGitHubIssuesToRepositories(items: GitHubIssueSearchItem[]):
     return latestB - latestA;
   });
 
-  const totalCount = repositories.reduce(
-    (acc, repo) => acc + repo.pullRequests.length,
-    0
-  );
-
   return { repositories, totalCount };
 }
 
@@ -203,17 +233,16 @@ export async function getGitHubPRs(): Promise<{
       );
       return {
         repositories: fallbackRepositories,
-        totalCount: fallbackRepositories.reduce(
-          (acc, repo) => acc + repo.pullRequests.length,
-          0
-        ),
+        totalCount: fallbackTotalCount,
         source: "fallback",
       };
     }
 
     const data = await response.json();
     const items: GitHubIssueSearchItem[] = data.items || [];
-    const parsed = parseGitHubIssuesToRepositories(items);
+    const rawTotal =
+      typeof data.total_count === "number" ? data.total_count : items.length;
+    const parsed = parseGitHubIssuesToRepositories(items, rawTotal);
 
     return {
       repositories: parsed.repositories,
@@ -224,10 +253,7 @@ export async function getGitHubPRs(): Promise<{
     console.error("[github-prs] Error fetching GitHub PRs:", error);
     return {
       repositories: fallbackRepositories,
-      totalCount: fallbackRepositories.reduce(
-        (acc, repo) => acc + repo.pullRequests.length,
-        0
-      ),
+      totalCount: fallbackTotalCount,
       source: "fallback",
     };
   }

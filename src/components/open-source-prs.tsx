@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { GitPullRequest, ExternalLink } from "lucide-react";
 import {
   fallbackRepositories,
+  fallbackTotalCount,
   parseGitHubIssuesToRepositories,
   type RepositoryGroup,
 } from "@/lib/github-prs";
@@ -15,7 +16,7 @@ interface OpenSourcePRsProps {
 
 export function OpenSourcePRs({
   initialRepositories = fallbackRepositories,
-  initialTotalCount,
+  initialTotalCount = fallbackTotalCount,
 }: OpenSourcePRsProps) {
   const [repositories, setRepositories] =
     useState<RepositoryGroup[]>(initialRepositories);
@@ -64,7 +65,14 @@ export function OpenSourcePRs({
         if (clientRes.ok) {
           const clientData = await clientRes.json();
           if (Array.isArray(clientData.items)) {
-            const parsed = parseGitHubIssuesToRepositories(clientData.items);
+            const rawTotal =
+              typeof clientData.total_count === "number"
+                ? clientData.total_count
+                : clientData.items.length;
+            const parsed = parseGitHubIssuesToRepositories(
+              clientData.items,
+              rawTotal
+            );
             if (isMounted && parsed.repositories.length > 0) {
               setRepositories(parsed.repositories);
               setTotalCount(parsed.totalCount);
