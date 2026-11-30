@@ -97,7 +97,7 @@ export function OpenSourcePRs({
       return totalCount;
     }
     return repositories.reduce(
-      (sum, repo) => sum + repo.pullRequests.length,
+      (sum, repo) => sum + (repo.totalCount ?? repo.pullRequests.length),
       0
     );
   }, [repositories, totalCount]);
@@ -114,6 +114,7 @@ export function OpenSourcePRs({
       if (prs.length > 0) {
         result.push({
           ...repo,
+          totalCount: repo.totalCount ?? repo.pullRequests.length,
           pullRequests: prs,
         });
         count += prs.length;
@@ -136,51 +137,53 @@ export function OpenSourcePRs({
 
       {/* Plain, unboxed PR list */}
       <div className="space-y-4">
-        {recentRepositories.map((repo) => (
-          <div key={repo.name} className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <a
-                href={repo.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary hover:text-primary/80 transition-colors"
-              >
-                <GitPullRequest className="h-3.5 w-3.5 text-primary/70 shrink-0" />
-                <span className="group-hover:underline underline-offset-4">
-                  {repo.name}
-                </span>
-                <ExternalLink className="h-3 w-3 text-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </a>
-              <span className="text-[11px] text-secondary/50 font-mono">
-                {repo.pullRequests.length}{" "}
-                {repo.pullRequests.length === 1 ? "PR" : "PRs"}
-              </span>
-            </div>
-
-            <div className="space-y-1 pl-3.5 border-l border-border/70 ml-1.5">
-              {repo.pullRequests.map((pr) => (
+        {recentRepositories.map((repo) => {
+          const repoPrCount = repo.totalCount ?? repo.pullRequests.length;
+          return (
+            <div key={repo.name} className="space-y-1.5">
+              <div className="flex items-center justify-between">
                 <a
-                  key={pr.number}
-                  href={pr.url}
+                  href={repo.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={pr.title}
-                  className="group/pr flex items-baseline justify-between gap-3 py-1 text-xs text-secondary hover:text-primary transition-colors"
+                  className="group inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary hover:text-primary/80 transition-colors"
                 >
-                  <div className="flex items-baseline gap-2 min-w-0">
-                    <span className="shrink-0 font-mono text-[11px] text-primary/60 group-hover/pr:text-primary">
-                      #{pr.number}
-                    </span>
-                    <span className="truncate group-hover/pr:underline underline-offset-2">
-                      {pr.title}
-                    </span>
-                  </div>
-                  <ExternalLink className="h-3 w-3 shrink-0 text-secondary/40 opacity-0 group-hover/pr:opacity-100 transition-opacity" />
+                  <GitPullRequest className="h-3.5 w-3.5 text-primary/70 shrink-0" />
+                  <span className="group-hover:underline underline-offset-4">
+                    {repo.name}
+                  </span>
+                  <ExternalLink className="h-3 w-3 text-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
-              ))}
+                <span className="text-[11px] text-secondary/50 font-mono">
+                  {repoPrCount} {repoPrCount === 1 ? "PR" : "PRs"}
+                </span>
+              </div>
+
+              <div className="space-y-1 pl-3.5 border-l border-border/70 ml-1.5">
+                {repo.pullRequests.map((pr) => (
+                  <a
+                    key={pr.number}
+                    href={pr.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={pr.title}
+                    className="group/pr flex items-baseline justify-between gap-3 py-1 text-xs text-secondary hover:text-primary transition-colors"
+                  >
+                    <div className="flex items-baseline gap-2 min-w-0">
+                      <span className="shrink-0 font-mono text-[11px] text-primary/60 group-hover/pr:text-primary">
+                        #{pr.number}
+                      </span>
+                      <span className="truncate group-hover/pr:underline underline-offset-2">
+                        {pr.title}
+                      </span>
+                    </div>
+                    <ExternalLink className="h-3 w-3 shrink-0 text-secondary/40 opacity-0 group-hover/pr:opacity-100 transition-opacity" />
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Plain link to check all PRs on GitHub */}

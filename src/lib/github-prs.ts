@@ -9,6 +9,7 @@ export interface RepositoryGroup {
   name: string;
   repoUrl: string;
   pullRequests: PullRequestItem[];
+  totalCount?: number;
 }
 
 export interface GitHubIssueSearchItem {
@@ -35,9 +36,45 @@ export function isHiddenPR(item: { html_url?: string; number?: number }): boolea
 
 export const allFallbackRepositories: RepositoryGroup[] = [
   {
+    name: "meshery/meshery",
+    repoUrl: "https://github.com/meshery/meshery",
+    pullRequests: [
+      {
+        number: 24701,
+        title: "refactor(pattern): use MeshKit map converters",
+        url: "https://github.com/meshery/meshery/pull/24701",
+        mergedAt: "2026-11-30T14:38:29Z",
+      },
+      {
+        number: 23485,
+        title: "Add Guganraj Rengaraju's introduction to meetings",
+        url: "https://github.com/meshery/meshery/pull/23485",
+        mergedAt: "2026-11-13T15:05:12Z",
+      },
+    ],
+  },
+  {
+    name: "meshery/meshery-operator",
+    repoUrl: "https://github.com/meshery/meshery-operator",
+    pullRequests: [
+      {
+        number: 977,
+        title: "chore(utils): remove unused Endpoint.go",
+        url: "https://github.com/meshery/meshery-operator/pull/977",
+        mergedAt: "2026-11-30T05:22:14Z",
+      },
+    ],
+  },
+  {
     name: "meshery/meshkit",
     repoUrl: "https://github.com/meshery/meshkit",
     pullRequests: [
+      {
+        number: 1208,
+        title: "feat(kubernetes): resolve canonical cluster IDs",
+        url: "https://github.com/meshery/meshkit/pull/1208",
+        mergedAt: "2026-11-29T14:54:44Z",
+      },
       {
         number: 1180,
         title: "[utils/broadcast] Make Broadcaster.Close() idempotent and prevent post-close deadlocks",
@@ -65,18 +102,6 @@ export const allFallbackRepositories: RepositoryGroup[] = [
     ],
   },
   {
-    name: "meshery/meshery",
-    repoUrl: "https://github.com/meshery/meshery",
-    pullRequests: [
-      {
-        number: 23485,
-        title: "Fix broken link in models.md to meshery models documentation",
-        url: "https://github.com/meshery/meshery/pull/23485",
-        mergedAt: "2026-11-14T06:21:55Z",
-      },
-    ],
-  },
-  {
     name: "sandbox-quantum/switch",
     repoUrl: "https://github.com/sandbox-quantum/switch",
     pullRequests: [
@@ -100,7 +125,7 @@ export const allFallbackRepositories: RepositoryGroup[] = [
       },
       {
         number: 38,
-        title: "Refine active sound states with pastel theme and improve UI consistency",
+        title: "Refine active sound states with pastel theme and improve UI consistency ",
         url: "https://github.com/se7engoodfellas/zenmix/pull/38",
         mergedAt: "2025-12-20T12:37:27Z",
       },
@@ -136,6 +161,7 @@ export const fallbackTotalCount = allFallbackRepositories.reduce(
 export const fallbackRepositories: RepositoryGroup[] = allFallbackRepositories
   .map((repo) => ({
     ...repo,
+    totalCount: repo.pullRequests.length,
     pullRequests: repo.pullRequests.filter((pr) => !isHiddenPR(pr)),
   }))
   .filter((repo) => repo.pullRequests.length > 0);
@@ -154,10 +180,9 @@ export function parseGitHubIssuesToRepositories(
       : items.length;
 
   const repoMap = new Map<string, RepositoryGroup>();
+  const repoTotalCounts = new Map<string, number>();
 
   for (const item of items) {
-    if (isHiddenPR(item)) continue;
-
     const match = item.html_url.match(
       /https:\/\/github\.com\/([^/]+)\/([^/]+)\/pull\/(\d+)/
     );
@@ -167,6 +192,14 @@ export function parseGitHubIssuesToRepositories(
     const repo = match[2];
     const repoFullName = `${owner}/${repo}`;
     const repoUrl = `https://github.com/${owner}/${repo}`;
+
+    // Track total merged PRs for this repository from the complete PR list
+    repoTotalCounts.set(
+      repoFullName,
+      (repoTotalCounts.get(repoFullName) || 0) + 1
+    );
+
+    if (isHiddenPR(item)) continue;
 
     if (!repoMap.has(repoFullName)) {
       repoMap.set(repoFullName, {
@@ -186,8 +219,9 @@ export function parseGitHubIssuesToRepositories(
     repoMap.get(repoFullName)!.pullRequests.push(prItem);
   }
 
-  // Sort pull requests in each repository by mergedAt descending
+  // Set repository totalCount and sort pull requests in each repository by mergedAt descending
   for (const repo of repoMap.values()) {
+    repo.totalCount = repoTotalCounts.get(repo.name) ?? repo.pullRequests.length;
     repo.pullRequests.sort(
       (a, b) =>
         new Date(b.mergedAt || 0).getTime() - new Date(a.mergedAt || 0).getTime()

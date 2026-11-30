@@ -147,8 +147,8 @@ const TechnicalActivities = () => {
                                                                         {repository.name}
                                                                     </a>
                                                                     <span className="text-xs text-secondary/60">
-                                                                        · {repository.pullRequests.length}{" "}
-                                                                        {repository.pullRequests.length === 1 ? "PR" : "PRs"}
+                                                                        · {repository.totalCount ?? repository.pullRequests.length}{" "}
+                                                                        {(repository.totalCount ?? repository.pullRequests.length) === 1 ? "PR" : "PRs"}
                                                                     </span>
                                                                 </div>
 
