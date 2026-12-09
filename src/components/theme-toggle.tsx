@@ -1,109 +1,77 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
+import { Moon, Sun } from "lucide-react";
+import { usePortfolioTheme, type ThemeId } from "@/lib/themes";
+
+const THEME_BUTTONS: {
+  id: ThemeId;
+  label: string;
+  icon: (active: boolean) => React.ReactNode;
+}[] = [
+  {
+    id: "light",
+    label: "Light theme",
+    icon: (active) => (
+      <Sun
+        className={`h-3.5 w-3.5 transition-transform ${
+          active ? "text-amber-500 rotate-12" : "text-secondary"
+        }`}
+      />
+    ),
+  },
+  {
+    id: "dark",
+    label: "Dark theme",
+    icon: (active) => (
+      <Moon
+        className={`h-3.5 w-3.5 transition-transform ${
+          active ? "text-primary -rotate-12" : "text-secondary"
+        }`}
+      />
+    ),
+  },
+];
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const btnRef = useRef<HTMLButtonElement>(null);
+  const { mounted, theme, setTheme } = usePortfolioTheme();
 
-  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const isDark = document.documentElement.classList.contains("dark");
-    const nextTheme = isDark ? "light" : "dark";
-
-    function applyTheme() {
-      if (nextTheme === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-      try {
-        localStorage.setItem("theme", nextTheme);
-      } catch (err) {}
-    }
-
-    // If View Transitions API is not supported or user prefers reduced motion
-    if (
-      typeof document === "undefined" ||
-      !("startViewTransition" in document) ||
-      typeof (document as any).startViewTransition !== "function" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      applyTheme();
-      return;
-    }
-
+  const handleSelect = (
+    id: ThemeId,
+    e: React.MouseEvent<HTMLButtonElement>
+  ) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX || rect.left + rect.width / 2;
     const y = e.clientY || rect.top + rect.height / 2;
-
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    try {
-      const transition = (document as any).startViewTransition(applyTheme);
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 400,
-              easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-              pseudoElement: "::view-transition-new(root)",
-            } as any
-          );
-        })
-        .catch(() => {});
-    } catch (err) {
-      applyTheme();
-    }
+    setTheme(id, { x, y });
   };
 
   return (
-    <button
-      type="button"
-      ref={btnRef}
-      onClick={handleToggle}
-      aria-label="Toggle theme"
-      className={`group relative flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-secondary hover:bg-muted/80 hover:text-primary transition-colors cursor-pointer select-none ${className}`}
+    <div
+      role="group"
+      aria-label="Theme selector"
+      className={`inline-flex h-8 items-center gap-0.5 rounded-lg border border-border bg-card p-0.5 select-none ${className}`}
     >
-      {/* Sun icon (shown in dark mode) */}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-4 w-4 hidden dark:block transition-transform hover:rotate-45 text-amber-400"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-
-      {/* Moon icon (shown in light mode) */}
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-4 w-4 block dark:hidden transition-transform hover:-rotate-12 text-slate-700"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-      <span className="sr-only">Toggle theme</span>
-    </button>
+      {THEME_BUTTONS.map((btn) => {
+        const active = mounted && theme === btn.id;
+        return (
+          <button
+            key={btn.id}
+            type="button"
+            onClick={(e) => handleSelect(btn.id, e)}
+            aria-label={btn.label}
+            aria-pressed={active}
+            title={btn.label}
+            className={`group flex h-6.5 w-6.5 items-center justify-center rounded-md transition-colors cursor-pointer ${
+              active
+                ? "bg-muted text-primary shadow-xs"
+                : "hover:bg-muted/60 text-secondary"
+            }`}
+          >
+            {btn.icon(active)}
+          </button>
+        );
+      })}
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, FileText, FolderGit2 } from "lucide-react";
 import { GitHubIcon } from "@/app/components/home/about-me/tech-icons";
 
 interface Project {
@@ -17,8 +17,8 @@ const projects: Project[] = [
   {
     title: "Guidra",
     description:
-      "Production deployment across Multi-AZ private EC2 subnets behind an AWS Application Load Balancer with Docker, immutable CI/CD via GitHub Actions & SSM, and CloudWatch monitoring.",
-    tags: ["AWS (ALB & EC2)", "Docker", "Nginx", "GitHub Actions", "MongoDB Atlas"],
+      "Modular Terraform IaC across 2 AZs (2 private EC2s behind AWS ALB), zero-SSH SSM deployments via GitHub Actions, immutable Git-SHA ECR rollbacks, and CloudWatch alarms.",
+    tags: ["Terraform", "AWS (ALB & EC2)", "Docker", "GitHub Actions", "SSM"],
     liveUrl: "https://www.guidra.tech",
     caseStudyUrl: "https://notes.guganraj.me/case-study/guidra-aws",
   },
@@ -52,9 +52,12 @@ export function FeaturedProjects() {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm sm:text-base font-semibold tracking-tight text-primary">
-          Featured Projects
-        </h2>
+        <div className="flex items-center gap-2">
+          <FolderGit2 className="h-4 w-4 text-primary/70" />
+          <h2 className="text-sm sm:text-base font-semibold tracking-tight text-primary">
+            Featured Projects
+          </h2>
+        </div>
         <a
           href="https://github.com/mrtuxcoder?tab=repositories"
           target="_blank"

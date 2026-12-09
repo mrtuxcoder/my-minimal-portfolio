@@ -4,6 +4,7 @@ import { FeaturedProjects } from "@/components/featured-projects";
 import { OpenSourcePRs } from "@/components/open-source-prs";
 import { SkillsGrid } from "@/components/skills-grid";
 import { GitHubStats } from "@/components/github-stats";
+import { Hackathons } from "@/components/hackathons";
 import { PencilDivider } from "@/components/pencil-scribble";
 import { getGitHubPRs } from "@/lib/github-prs";
 
@@ -14,42 +15,80 @@ export default async function Page() {
   const prsData = await getGitHubPRs();
 
   return (
-    <main className="mx-auto max-w-3xl px-5 sm:px-6 pt-3 sm:pt-4 pb-8 sm:pb-12 space-y-7">
+    <main
+      id="portfolio-main"
+      className="relative mx-auto max-w-3xl px-3 sm:px-6 pt-3 sm:pt-4 pb-8 sm:pb-12 space-y-7 overflow-hidden"
+    >
       {/* 1. Hero: Bio, Highlighter, Social Links & Resume Access */}
-      <HeroAbout />
+      <section data-theme-section="0" className="relative z-10">
+        <HeroAbout />
+      </section>
 
-      <PencilDivider />
+      <div className="relative z-10">
+        <PencilDivider />
+      </div>
 
       {/* 2. Work Experience: Immediate commercial credibility for recruiters */}
-      <WorkExperience />
+      <section data-theme-section="1" className="relative z-10">
+        <WorkExperience />
+      </section>
 
-      <PencilDivider />
+      <div className="relative z-10">
+        <PencilDivider />
+      </div>
 
-      {/* 3. Featured Projects: Infrastructure & systems proofs with case studies & live link */}
-      <FeaturedProjects />
+      {/* 3. Open Source Contributions: High-signal merged upstream PRs */}
+      <section data-theme-section="2" className="relative z-10">
+        <OpenSourcePRs
+          initialRepositories={prsData.repositories}
+          initialTotalCount={prsData.totalCount}
+        />
+      </section>
 
-      <PencilDivider />
+      <div className="relative z-10">
+        <PencilDivider />
+      </div>
 
-      {/* 4. Open Source Contributions: Real merged PRs (plain & unboxed) */}
-      <OpenSourcePRs
-        initialRepositories={prsData.repositories}
-        initialTotalCount={prsData.totalCount}
-      />
+      {/* 4. Featured Projects: Infrastructure & systems builds with case studies */}
+      <section data-theme-section="3" className="relative z-10">
+        <FeaturedProjects />
+      </section>
 
-      <PencilDivider />
+      <div className="relative z-10">
+        <PencilDivider />
+      </div>
 
-      {/* 5. Technical Skills: Categorized DevOps, Cloud, Containers, Linux stack */}
-      <SkillsGrid />
+      {/* 5. Hackathons: OpsRoom at Flip the Switch Hackathon */}
+      <section data-theme-section="4" className="relative z-10">
+        <Hackathons />
+      </section>
 
-      <PencilDivider />
+      <div className="relative z-10">
+        <PencilDivider />
+      </div>
 
-      {/* 6. GitHub Activity: 517 contributions showing daily consistency & passion */}
-      <GitHubStats />
+      {/* 6. Technical Skills: Scannable DevOps, Cloud, Containers, Linux stack */}
+      <section data-theme-section="5" className="relative z-10">
+        <SkillsGrid />
+      </section>
 
-      <PencilDivider />
+      <div className="relative z-10">
+        <PencilDivider />
+      </div>
 
-      {/* 7. Education: Academic background (M.C.A. & B.C.A.) */}
-      <Education />
+      {/* 7. GitHub Activity: Consistency & daily engineering habit */}
+      <section data-theme-section="6" className="relative z-10">
+        <GitHubStats />
+      </section>
+
+      <div className="relative z-10">
+        <PencilDivider />
+      </div>
+
+      {/* 8. Education: Academic baseline (M.C.A. & B.C.A.) */}
+      <section data-theme-section="7" className="relative z-10">
+        <Education />
+      </section>
     </main>
   );
 }

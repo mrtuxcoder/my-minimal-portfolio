@@ -127,9 +127,12 @@ export function OpenSourcePRs({
     <div className="space-y-3.5">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-sm sm:text-base font-semibold tracking-tight text-primary">
-          Open Source Contributions
-        </h2>
+        <div className="flex items-center gap-2">
+          <GitPullRequest className="h-4 w-4 text-primary/70" />
+          <h2 className="text-sm sm:text-base font-semibold tracking-tight text-primary">
+            Open Source Contributions
+          </h2>
+        </div>
         <span className="text-[11px] font-mono text-secondary/70">
           {totalPrs} merged PRs
         </span>

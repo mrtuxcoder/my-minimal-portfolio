@@ -3,6 +3,8 @@ import Script from "next/script";
 
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeEffects } from "@/components/themes/theme-effects";
+import { THEME_IDS, THEME_STORAGE_KEY } from "@/lib/themes";
 import Footer from "./components/layout/footer";
 
 const siteUrl = "https://www.guganraj.me";
@@ -248,13 +250,16 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var t = localStorage.getItem('theme');
-                  var isDark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                  if (isDark) {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
+                  var themes = ${JSON.stringify(THEME_IDS)};
+                  var t = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
+                  var resolved = themes.indexOf(t) !== -1
+                    ? t
+                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                  var root = document.documentElement;
+                  for (var i = 0; i < themes.length; i++) {
+                    root.classList.remove(themes[i]);
                   }
+                  root.classList.add(resolved);
                 } catch (e) {}
               })();
             `,
@@ -262,7 +267,8 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/10">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ThemeProvider>
+          <ThemeEffects />
           <Script
             id="person-structured-data"
             type="application/ld+json"

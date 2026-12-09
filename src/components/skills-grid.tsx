@@ -73,9 +73,12 @@ const skillCategories: { title: string; skills: SkillItem[] }[] = [
 export function SkillsGrid() {
   return (
     <div className="space-y-3">
-      <h2 className="text-sm sm:text-base font-semibold tracking-tight text-primary">
-        Skills &amp; Technologies
-      </h2>
+      <div className="flex items-center gap-2">
+        <Wrench className="h-4 w-4 text-primary/70" />
+        <h2 className="text-sm sm:text-base font-semibold tracking-tight text-primary">
+          Skills &amp; Technologies
+        </h2>
+      </div>
 
       <div className="space-y-2.5">
         {skillCategories.map((category) => (

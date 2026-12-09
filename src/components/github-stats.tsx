@@ -76,15 +76,15 @@ export function GitHubStats() {
   const getLevelClass = (level: number) => {
     switch (level) {
       case 1:
-        return "fill-emerald-500/40 dark:fill-emerald-500/35";
+        return "fill-[var(--graph-level-1)]";
       case 2:
-        return "fill-emerald-500/65 dark:fill-emerald-500/60";
+        return "fill-[var(--graph-level-2)]";
       case 3:
-        return "fill-emerald-500/90 dark:fill-emerald-500/85";
+        return "fill-[var(--graph-level-3)]";
       case 4:
-        return "fill-emerald-600 dark:fill-emerald-400";
+        return "fill-[var(--graph-level-4)]";
       default:
-        return "fill-zinc-200/70 dark:fill-zinc-800/80";
+        return "fill-[var(--graph-level-0)]";
     }
   };
 

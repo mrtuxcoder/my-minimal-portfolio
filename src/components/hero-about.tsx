@@ -1,18 +1,24 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { Download, MapPin } from "lucide-react";
+import { Download, Mail, MapPin } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { GitHubIcon } from "@/app/components/home/about-me/tech-icons";
 
 export function HeroAbout() {
+  const [showMask, setShowMask] = useState(false);
+
   return (
     <div className="space-y-5">
       {/* Compact Banner - sits high up with minimal gap */}
       <div className="relative h-24 sm:h-28 w-full overflow-hidden rounded-2xl border border-border/80 bg-muted">
-        <img
+        <Image
           src="/images/hero-sec/banner.png"
           alt="Profile banner"
+          width={768}
+          height={112}
+          priority
           className="h-full w-full object-cover"
         />
       </div>
@@ -20,23 +26,37 @@ export function HeroAbout() {
       {/* Avatar & Header Details */}
       <div className="relative px-1 -mt-11 sm:-mt-14 space-y-3.5">
         <div className="flex items-end justify-between gap-3">
-          {/* Squircle Avatar with Status Dot */}
-          <div className="relative shrink-0">
-            <Image
-              src="/images/hero-sec/guganraj-rengaraju.jpeg"
-              alt="Guganraj Rengaraju"
-              width={84}
-              height={84}
-              priority
-              className="h-20 w-20 sm:h-22 sm:w-22 rounded-[26%] border-2 border-border/90 bg-muted object-cover ring-4 ring-background shadow-sm"
-            />
-            <span
-              className="absolute bottom-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-background ring-2 ring-background z-10"
-              title="Open to opportunities"
-            >
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            </span>
-          </div>
+          {/* Squircle Avatar (click/tap to toggle mask GIF overlay) */}
+          <button
+            type="button"
+            onClick={() => setShowMask((prev) => !prev)}
+            aria-pressed={showMask}
+            aria-label={showMask ? "Remove mask" : "Put mask on"}
+            title={showMask ? "Click to remove mask" : "Click to put mask on"}
+            className="relative shrink-0 rounded-[26%] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <div className="relative h-20 w-20 sm:h-22 sm:w-22 overflow-hidden rounded-[26%] border-2 border-border/90 bg-muted ring-4 ring-background shadow-sm">
+              <Image
+                src="/images/hero-sec/guganraj-rengaraju.jpeg"
+                alt="Guganraj Rengaraju"
+                width={84}
+                height={84}
+                priority
+                className="h-full w-full object-cover"
+              />
+              {showMask && (
+                <Image
+                  src="/images/hero-sec/spidey-mask.gif"
+                  alt=""
+                  width={800}
+                  height={600}
+                  unoptimized
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-[6%] left-[49%] w-[90%] max-w-none -translate-x-1/2 -rotate-[8deg] opacity-85"
+                />
+              )}
+            </div>
+          </button>
 
           {/* Top Quick Links & Theme Toggle */}
           <div className="flex items-center gap-2 shrink-0">
@@ -62,9 +82,15 @@ export function HeroAbout() {
 
         {/* Name & Title */}
         <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-primary">
-            Guganraj Rengaraju
-          </h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-primary">
+              Guganraj Rengaraju
+            </h1>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Open to work
+            </span>
+          </div>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs sm:text-sm text-secondary">
             <span className="font-medium text-primary/90">
               Junior DevOps Engineer
@@ -72,7 +98,7 @@ export function HeroAbout() {
             <span>·</span>
             <span className="flex items-center gap-1">
               <MapPin className="h-3 w-3" />
-              Tamil Nadu, India
+              <span>Tamil Nadu, India</span>
             </span>
           </p>
         </div>
@@ -132,6 +158,13 @@ export function HeroAbout() {
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
             <span>X</span>
+          </a>
+          <a
+            href="mailto:guganrajrengaraju@gmail.com"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 text-xs font-medium text-secondary hover:bg-muted hover:text-primary transition-colors"
+          >
+            <Mail className="h-3.5 w-3.5" />
+            <span>Email</span>
           </a>
         </div>
       </div>

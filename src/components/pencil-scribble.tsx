@@ -6,7 +6,7 @@ import React from "react";
 export function PencilDivider({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`w-full py-1 overflow-hidden select-none opacity-30 dark:opacity-25 ${className}`}
+      className={`w-full py-1 overflow-hidden select-none opacity-[var(--divider-opacity)] ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -46,7 +46,7 @@ export function VerticalPencilLine({
 
   return (
     <div
-      className={`absolute top-0 bottom-0 w-2.5 overflow-hidden pointer-events-none select-none opacity-25 dark:opacity-20 ${className}`}
+      className={`absolute top-0 bottom-0 w-2.5 overflow-hidden pointer-events-none select-none opacity-[var(--divider-opacity)] ${className}`}
       aria-hidden="true"
     >
       <svg
