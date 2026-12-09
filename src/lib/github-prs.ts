@@ -238,11 +238,31 @@ export function parseGitHubIssuesToRepositories(
   return { repositories, totalCount };
 }
 
+const GITHUB_FETCH_TIMEOUT_MS = 4000;
+const FAILURE_COOLDOWN_MS = 15_000;
+
+let cachedLiveResult: {
+  repositories: RepositoryGroup[];
+  totalCount: number;
+  source: "live";
+} | null = null;
+let lastFailedAt = 0;
+
 export async function getGitHubPRs(): Promise<{
   repositories: RepositoryGroup[];
   totalCount: number;
   source: "live" | "fallback";
 }> {
+  if (lastFailedAt > 0 && Date.now() - lastFailedAt < FAILURE_COOLDOWN_MS) {
+    return (
+      cachedLiveResult ?? {
+        repositories: fallbackRepositories,
+        totalCount: fallbackTotalCount,
+        source: "fallback",
+      }
+    );
+  }
+
   try {
     const url =
       "https://api.github.com/search/issues?q=is:pr+is:merged+author:mrtuxcoder+-user:mrtuxcoder&sort=updated&order=desc&per_page=100";
@@ -258,18 +278,21 @@ export async function getGitHubPRs(): Promise<{
 
     const response = await fetch(url, {
       headers,
+      signal: AbortSignal.timeout(GITHUB_FETCH_TIMEOUT_MS),
       next: { revalidate: 60 },
     });
 
     if (!response.ok) {
       console.warn(
-        `[github-prs] GitHub API request returned status ${response.status}. Using fallback data.`
+        `[github-prs] GitHub API returned status ${response.status}; using fallback data.`
       );
-      return {
-        repositories: fallbackRepositories,
-        totalCount: fallbackTotalCount,
-        source: "fallback",
-      };
+      return (
+        cachedLiveResult ?? {
+          repositories: fallbackRepositories,
+          totalCount: fallbackTotalCount,
+          source: "fallback",
+        }
+      );
     }
 
     const data = await response.json();
@@ -278,17 +301,24 @@ export async function getGitHubPRs(): Promise<{
       typeof data.total_count === "number" ? data.total_count : items.length;
     const parsed = parseGitHubIssuesToRepositories(items, rawTotal);
 
-    return {
+    lastFailedAt = 0;
+    cachedLiveResult = {
       repositories: parsed.repositories,
       totalCount: parsed.totalCount,
       source: "live",
     };
+    return cachedLiveResult;
   } catch (error) {
-    console.error("[github-prs] Error fetching GitHub PRs:", error);
-    return {
-      repositories: fallbackRepositories,
-      totalCount: fallbackTotalCount,
-      source: "fallback",
-    };
+    lastFailedAt = Date.now();
+    const message =
+      error instanceof Error ? error.message : "Unknown network error";
+    console.warn(`[github-prs] GitHub API unavailable (${message}); using fallback data.`);
+    return (
+      cachedLiveResult ?? {
+        repositories: fallbackRepositories,
+        totalCount: fallbackTotalCount,
+        source: "fallback",
+      }
+    );
   }
 }

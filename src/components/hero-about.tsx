@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Download, Mail, MapPin } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -8,6 +8,16 @@ import { GitHubIcon } from "@/app/components/home/about-me/tech-icons";
 
 export function HeroAbout() {
   const [showMask, setShowMask] = useState(false);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("portfolio:mask-toggle", { detail: { active: showMask } })
+    );
+  }, [showMask]);
+
+  const toggleMask = () => {
+    setShowMask((prev) => !prev);
+  };
 
   return (
     <div className="space-y-5">
@@ -29,7 +39,7 @@ export function HeroAbout() {
           {/* Squircle Avatar (click/tap to toggle mask GIF overlay) */}
           <button
             type="button"
-            onClick={() => setShowMask((prev) => !prev)}
+            onClick={toggleMask}
             aria-pressed={showMask}
             aria-label={showMask ? "Remove mask" : "Put mask on"}
             title={showMask ? "Click to remove mask" : "Click to put mask on"}
