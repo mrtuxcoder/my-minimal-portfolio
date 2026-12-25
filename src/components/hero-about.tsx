@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Download, Mail, MapPin } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CornerWeb, Spider } from "@/components/themes/theme-effects";
 import { GitHubIcon } from "@/app/components/home/about-me/tech-icons";
 
 export function HeroAbout() {
@@ -31,6 +32,19 @@ export function HeroAbout() {
           priority
           className="h-full w-full object-cover"
         />
+        {/* Easter egg web + hanging spider inside top-right of banner */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+            showMask ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <CornerWeb className="absolute top-0 right-0 h-20 w-20 sm:h-24 sm:w-24 -scale-x-100 text-white/45" />
+          <div className="animate-spider-sway absolute top-0 right-8 sm:right-11 flex flex-col items-center">
+            <div className="h-7 sm:h-9 w-px bg-white/50" />
+            <Spider className="-mt-1 h-4 w-4 sm:h-5 sm:w-5 text-white/90 rotate-180" />
+          </div>
+        </div>
       </div>
 
       {/* Avatar & Header Details */}
@@ -156,25 +170,27 @@ export function HeroAbout() {
             <span>LinkedIn</span>
           </a>
           <a
-            href="https://x.com/mrtuxcoder"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 text-xs font-medium text-secondary hover:bg-muted hover:text-primary transition-colors"
-          >
-            <svg
-              className="h-3 w-3 fill-current"
-              viewBox="0 0 24 24"
-            >
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-            <span>X</span>
-          </a>
-          <a
             href="mailto:guganrajrengaraju@gmail.com"
             className="inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 text-xs font-medium text-secondary hover:bg-muted hover:text-primary transition-colors"
           >
             <Mail className="h-3.5 w-3.5" />
             <span>Email</span>
+          </a>
+          <a
+            href="https://x.com/mrtuxcoder"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (@mrtuxcoder)"
+            title="X (@mrtuxcoder)"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 bg-primary text-primary-foreground shadow-xs transition-all hover:scale-105 hover:bg-primary/90"
+          >
+            <svg
+              className="h-3 w-3 fill-current"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
           </a>
         </div>
       </div>
