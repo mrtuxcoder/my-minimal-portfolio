@@ -49,10 +49,9 @@ export function HeroAbout() {
               <Image
                 src="/images/guganraj-rengaraju.jpeg"
                 alt="Guganraj Rengaraju — Junior DevOps Engineer"
-                width={1143}
-                height={1092}
+                width={88}
+                height={84}
                 priority
-                unoptimized
                 className="h-full w-full object-cover"
               />
               {showMask && (

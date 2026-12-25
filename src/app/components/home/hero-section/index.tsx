@@ -73,9 +73,8 @@ const HeroSection = () => {
                                 <Image
                                     src="/images/guganraj-rengaraju.jpeg"
                                     alt="Guganraj Rengaraju — Junior DevOps Engineer"
-                                    width={1143}
-                                    height={1092}
-                                    unoptimized
+                                    width={145}
+                                    height={139}
                                     className="h-20 w-20 rounded-[22%] border-4 border-white object-cover sm:h-[145px] sm:w-[145px]"
                                 />
                             </div>
