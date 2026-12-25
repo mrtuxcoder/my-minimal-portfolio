@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [
         `${baseUrl}/images/guganraj-rengaraju.jpeg`,
+        `${baseUrl}/images/hero-sec/guganraj-rengaraju.jpeg`,
         `${baseUrl}/images/favicon/OG.png`,
       ],
     },
