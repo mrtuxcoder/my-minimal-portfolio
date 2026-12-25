@@ -15,17 +15,38 @@ const personStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ImageObject",
+      "@id": `${siteUrl}/#profile-image`,
+      url: profileImageUrl,
+      contentUrl: profileImageUrl,
+      width: 1254,
+      height: 1254,
+      encodingFormat: "image/jpeg",
+      name: "Guganraj Rengaraju",
+      caption: "Guganraj Rengaraju — Junior DevOps Engineer",
+      representativeOfPage: true,
+      creator: {
+        "@id": `${siteUrl}/#person`,
+      },
+    },
+
+    {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
 
       name: "Guganraj Rengaraju",
+      givenName: "Guganraj",
+      familyName: "Rengaraju",
       alternateName: ["Guganraj", "mrtuxcoder"],
 
       url: siteUrl,
-      image: profileImageUrl,
+      email: "mailto:guganrajrengaraju@gmail.com",
+      image: {
+        "@id": `${siteUrl}/#profile-image`,
+      },
 
       description:
-        "Junior DevOps Engineer focused on Linux, self-hosted infrastructure, Docker, CI/CD, networking, and backend systems.",
+        "Junior DevOps Engineer focused on Linux, self-hosted infrastructure, Docker, Terraform, AWS, CI/CD, networking, and backend systems.",
 
       jobTitle: "Junior DevOps Engineer",
 
@@ -35,6 +56,9 @@ const personStructuredData = {
         "DevOps",
         "System Administration",
         "Infrastructure",
+        "Terraform",
+        "Infrastructure as Code",
+        "AWS",
         "Docker",
         "Docker Compose",
         "Containerization",
@@ -49,14 +73,44 @@ const personStructuredData = {
         "Tailscale",
         "Self-Hosting",
         "Homelab",
+        "SSL/TLS",
+        "Bash Scripting",
+        "Go (Golang)",
+        "Python",
         "Node.js",
         "React",
+        "MySQL",
         "MongoDB",
+        "RESTful APIs",
       ],
 
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Tamilavel Umamaheswaranar Karanthai Arts College",
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Tamilavel Umamaheswaranar Karanthai Arts College",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Thanjavur",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          },
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Annai Vailankanni Arts & Science College",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Thanjavur",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          },
+        },
+      ],
+
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "Tamil Nadu",
+        addressCountry: "IN",
       },
 
       homeLocation: {
@@ -68,11 +122,28 @@ const personStructuredData = {
         "https://www.linkedin.com/in/guganraj-rengaraju",
         "https://github.com/mrtuxcoder",
         "https://x.com/mrtuxcoder",
+        "https://notes.guganraj.me",
       ],
 
       mainEntityOfPage: {
-        "@id": `${siteUrl}/#website`,
+        "@id": `${siteUrl}/#profilepage`,
       },
+    },
+
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: "Guganraj Rengaraju | Linux, DevOps & Systems",
+      description:
+        "Portfolio of Guganraj Rengaraju, a Junior DevOps Engineer focused on Linux, infrastructure, Docker, Terraform, AWS, CI/CD, and backend systems.",
+      mainEntity: {
+        "@id": `${siteUrl}/#person`,
+      },
+      primaryImageOfPage: {
+        "@id": `${siteUrl}/#profile-image`,
+      },
+      inLanguage: "en",
     },
 
     {
@@ -91,6 +162,42 @@ const personStructuredData = {
 
       inLanguage: "en",
     },
+
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Guidra",
+      description:
+        "Modular Terraform IaC across 2 AZs (2 private EC2s behind AWS ALB), zero-SSH SSM deployments via GitHub Actions, immutable Git-SHA ECR rollbacks, and CloudWatch alarms.",
+      url: "https://www.guidra.tech",
+      programmingLanguage: ["HCL", "Terraform", "Docker"],
+      author: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Chronicle",
+      description:
+        "Self-hosted publishing platform containerized with Docker Compose, automated multi-arch image builds via GitHub Actions & GHCR, and reverse-proxied with Nginx.",
+      codeRepository: "https://github.com/mrtuxcoder/chronicle",
+      programmingLanguage: ["JavaScript", "Node.js", "Docker"],
+      author: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "LANBox",
+      description:
+        "Self-hosted private LAN file-sharing infrastructure with automated Bash installer, containerized frontend & backend, and pre-built GHCR image distribution.",
+      codeRepository: "https://github.com/mrtuxcoder/LANBox",
+      programmingLanguage: ["Bash", "Docker"],
+      author: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "OpsRoom",
+      description:
+        "Telegram SRE war-room powered by Switch AI & Gemini — monitors AWS ALB health, diagnoses CloudWatch logs, and gates SSM container restarts behind explicit human approval.",
+      codeRepository: "https://github.com/mrtuxcoder/OpsRoom",
+      author: { "@id": `${siteUrl}/#person` },
+    },
   ],
 };
 
@@ -108,12 +215,15 @@ export const metadata: Metadata = {
   keywords: [
     "Guganraj Rengaraju",
     "Guganraj",
+    "mrtuxcoder",
     "Linux",
     "DevOps",
     "Junior DevOps Engineer",
     "Systems",
     "Infrastructure",
     "Linux System Administration",
+    "Terraform",
+    "AWS",
     "Docker",
     "Docker Compose",
     "Nginx",
@@ -124,11 +234,16 @@ export const metadata: Metadata = {
     "Homelab",
     "Networking",
     "Tailscale",
+    "Bash Scripting",
+    "Go",
+    "Python",
     "Backend Development",
     "Node.js",
     "React",
+    "MySQL",
     "MongoDB",
     "MCA Student",
+    "Tamil Nadu",
   ],
 
   authors: [
@@ -148,7 +263,10 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: "Guganraj",
+    lastName: "Rengaraju",
+    username: "mrtuxcoder",
     locale: "en_IN",
     url: siteUrl,
     siteName: "Guganraj Rengaraju",
@@ -156,7 +274,7 @@ export const metadata: Metadata = {
     title: "Guganraj Rengaraju | Linux, DevOps & Systems",
 
     description:
-      "Junior DevOps Engineer focused on Linux, Docker, CI/CD, self-hosted infrastructure, and backend systems.",
+      "Junior DevOps Engineer focused on Linux, Terraform, AWS, Docker, CI/CD, self-hosted infrastructure, and backend systems.",
 
     images: [
       {
@@ -164,6 +282,13 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "Guganraj Rengaraju | Linux, DevOps & Systems",
+      },
+      {
+        url: profileImageUrl,
+        width: 1254,
+        height: 1254,
+        type: "image/jpeg",
+        alt: "Guganraj Rengaraju — Junior DevOps Engineer",
       },
     ],
   },

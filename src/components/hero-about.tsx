@@ -47,11 +47,12 @@ export function HeroAbout() {
           >
             <div className="relative h-20 w-20 sm:h-22 sm:w-22 overflow-hidden rounded-[26%] border-2 border-border/90 bg-muted ring-4 ring-background shadow-sm">
               <Image
-                src="/images/hero-sec/guganraj-rengaraju.jpeg"
-                alt="Guganraj Rengaraju"
-                width={84}
-                height={84}
+                src="/images/guganraj-rengaraju.jpeg"
+                alt="Guganraj Rengaraju — Junior DevOps Engineer"
+                width={1254}
+                height={1254}
                 priority
+                unoptimized
                 className="h-full w-full object-cover"
               />
               {showMask && (

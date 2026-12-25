@@ -71,10 +71,11 @@ const HeroSection = () => {
                         <div className="relative max-w-5xl mx-auto px-4 sm:px-7 pt-12 pb-4 sm:pt-24 sm:pb-12">
                             <div className="absolute left-4 sm:left-7 top-0 -translate-y-1/2">
                                 <Image
-                                    src="/images/hero-sec/guganraj-rengaraju.jpeg"
-                                    alt="Guganraj Rengaraju"
-                                    width={145}
-                                    height={145}
+                                    src="/images/guganraj-rengaraju.jpeg"
+                                    alt="Guganraj Rengaraju — Junior DevOps Engineer"
+                                    width={1254}
+                                    height={1254}
+                                    unoptimized
                                     className="h-20 w-20 rounded-[22%] border-4 border-white object-cover sm:h-[145px] sm:w-[145px]"
                                 />
                             </div>
