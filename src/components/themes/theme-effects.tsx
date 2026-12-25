@@ -112,7 +112,7 @@ export function ThemeEffects() {
       {/* Centered Spider-Verse Logo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 flex h-lvh items-center justify-center overflow-hidden"
       >
         <Image
           src="/images/hero-sec/spider-logo.png"
@@ -120,7 +120,7 @@ export function ThemeEffects() {
           width={1080}
           height={800}
           priority={false}
-          className={`h-auto max-w-none w-[min(115vw,680px)] sm:w-[min(86vw,800px)] select-none transition-all duration-300 ease-out ${
+          className={`h-auto max-w-none w-[min(115vw,680px)] sm:w-[min(86vw,800px)] select-none transition-[opacity,transform] duration-300 ease-out ${
             maskActive
               ? "opacity-[0.16] dark:opacity-[0.2] scale-100"
               : "opacity-0 scale-90"
