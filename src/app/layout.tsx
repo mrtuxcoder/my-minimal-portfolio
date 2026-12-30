@@ -283,13 +283,6 @@ export const metadata: Metadata = {
         height: 630,
         alt: "Guganraj Rengaraju | Linux, DevOps & Systems",
       },
-      {
-        url: profileImageUrl,
-        width: 1254,
-        height: 1254,
-        type: "image/jpeg",
-        alt: "Guganraj Rengaraju — Junior DevOps Engineer",
-      },
     ],
   },
 
