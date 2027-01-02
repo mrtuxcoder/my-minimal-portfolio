@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
+import { usePortfolioTheme } from "@/lib/themes";
 import { AuroraLayer } from "./AuroraLayer";
 import { BannerOverlay, WallPoster } from "./BannerOverlay";
 import { CelestialBody } from "./CelestialBody";
@@ -43,7 +43,7 @@ export function InteractiveBanner({
   showTime = true,
   onStateChange,
 }: InteractiveBannerProps) {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { mounted: themeMounted, theme, setTheme } = usePortfolioTheme();
   const [mounted, setMounted] = useState(false);
   const [ambientWeather, setAmbientWeather] = useState<WeatherMode>("breezy");
   const [ambientAurora, setAmbientAurora] = useState(false);
@@ -57,7 +57,7 @@ export function InteractiveBanner({
 
   const effectiveHour = simulatedHour !== null && simulatedHour !== undefined ? simulatedHour : internalHour;
   const rawSolar = useSolarClock(effectiveHour, dayOffset);
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  const isDark = mounted && themeMounted ? theme === "dark" : true;
   // Moving +12h forward on theme toggle keeps orb position identical and advances date (+1) if crossing midnight (PM -> AM)
   const needsTwelveHourShift = mounted && isDark === rawSolar.isDaytime;
   const shiftedDayOffset = dayOffset + (needsTwelveHourShift && rawSolar.hour >= 12 ? 1 : 0);
@@ -203,12 +203,30 @@ export function InteractiveBanner({
     fromHour24: number,
     toLinearHour: number,
     finalHour: number,
-    finalIsDay: boolean
+    finalIsDay: boolean,
+    origin?: { x: number; y: number }
   ) => {
     if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
 
     const rawDelta = toLinearHour - fromHour24;
     const absDelta = Math.abs(rawDelta);
+
+    let themeCommitted = false;
+    const applyThemeWithRipple = (targetIsDay: boolean) => {
+      if (themeCommitted) return;
+      const nextTheme = targetIsDay ? "light" : "dark";
+      const fallbackOrigin = bannerRef.current
+        ? (() => {
+            const r = bannerRef.current!.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+          })()
+        : undefined;
+      if (theme !== nextTheme) {
+        themeCommitted = true;
+        setTheme(nextTheme, origin ?? fallbackOrigin);
+      }
+    };
+
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -217,14 +235,16 @@ export function InteractiveBanner({
       const crossings = Math.floor(toLinearHour / 24) - Math.floor(fromHour24 / 24);
       if (crossings !== 0) setDayOffset((d) => d + crossings);
       sessionStorage.removeItem("banner:theme-override");
-      setTheme(finalIsDay ? "light" : "dark");
+      applyThemeWithRipple(finalIsDay);
       setInternalHour(finalHour);
       onHourChange?.(finalHour);
       return;
     }
 
     setTimeScale(1 + Math.min(23, absDelta * 1.4));
-    const duration = Math.max(300, Math.min(950, 260 + absDelta * 55));
+    const willFlipTheme = theme !== (finalIsDay ? "light" : "dark");
+    // Keep orb glide crisp (320ms) when flipping themes so both the orbital glide and the circular ripple play cleanly back-to-back
+    const duration = willFlipTheme ? 320 : Math.max(300, Math.min(950, 260 + absDelta * 55));
     const startTime = performance.now();
     themeSyncDayRef.current = fromHour24 >= 6 && fromHour24 < 18;
     let prevLinear = fromHour24;
@@ -243,23 +263,18 @@ export function InteractiveBanner({
       prevLinear = linear;
 
       const cur = mod24(linear);
-      const curIsDay = cur >= 6 && cur < 18;
-
-      if (themeSyncDayRef.current !== curIsDay) {
-        themeSyncDayRef.current = curIsDay;
-        sessionStorage.removeItem("banner:theme-override");
-        setTheme(curIsDay ? "light" : "dark");
-      }
       setInternalHour(cur);
 
       if (t < 1) {
         animFrameRef.current = requestAnimationFrame(step);
       } else {
         animFrameRef.current = 0;
-        sessionStorage.removeItem("banner:theme-override");
-        setTheme(finalIsDay ? "light" : "dark");
         setInternalHour(finalHour);
         onHourChange?.(finalHour);
+        if (willFlipTheme) {
+          sessionStorage.removeItem("banner:theme-override");
+          applyThemeWithRipple(finalIsDay);
+        }
       }
     };
 
@@ -268,7 +283,7 @@ export function InteractiveBanner({
 
   // Touch/tap anywhere on the banner: move forward along the orbit loop, never reverse,
   // and never travel more than one 12h arc. Works from the real clock time, not the theme.
-  const assignOrbitFromTap = (clientX: number) => {
+  const assignOrbitFromTap = (clientX: number, clientY: number) => {
     const el = bannerRef.current;
     if (!el) return;
 
@@ -316,7 +331,10 @@ export function InteractiveBanner({
     }
 
     const finalHour = mod24(targetLinear);
-    animateCycle(currentLinear, targetLinear, finalHour, finalIsDay);
+    animateCycle(currentLinear, targetLinear, finalHour, finalIsDay, {
+      x: clientX,
+      y: clientY,
+    });
   };
 
   return (
@@ -331,7 +349,7 @@ export function InteractiveBanner({
         aria-valuenow={Number(solar.hour.toFixed(1))}
         aria-valuetext={solar.formattedTime}
         onClick={(e) => {
-          assignOrbitFromTap(e.clientX);
+          assignOrbitFromTap(e.clientX, e.clientY);
         }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
