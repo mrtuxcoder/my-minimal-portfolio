@@ -313,10 +313,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/images/favicon/favicon.svg",
-        type: "image/svg+xml",
-      },
-      {
         url: "/images/favicon/favicon.ico",
       },
       {
