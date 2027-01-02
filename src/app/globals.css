@@ -249,3 +249,97 @@ body {
   transform-origin: top center;
   animation: spider-sway 3.6s ease-in-out infinite;
 }
+
+/* Interactive Weather Banner animations */
+@keyframes cloud-drift-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-rtl {
+  0% {
+    transform: translate3d(110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wind-streak {
+  0% {
+    transform: translate3d(-15%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(108%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-cloud-ltr {
+  animation: cloud-drift-ltr var(--drift-duration, 45s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.animate-cloud-rtl {
+  animation: cloud-drift-rtl var(--drift-duration, 45s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.animate-wind-streak {
+  animation: wind-streak var(--wind-duration, 6s) linear infinite;
+  animation-delay: var(--wind-delay, 0s);
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle var(--twinkle-duration, 3.5s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.animate-sun-pulse {
+  animation: sun-pulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-ltr,
+  .animate-cloud-rtl,
+  .animate-wind-streak,
+  .animate-star-twinkle,
+  .animate-sun-pulse {
+    animation: none !important;
+  }
+}

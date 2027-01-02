@@ -100,15 +100,72 @@ export function useMaskActive() {
   return maskActive;
 }
 
+export function useSkyPhase() {
+  const [sky, setSky] = useState<{
+    skyPhase: "midnight" | "dawn" | "day" | "dusk";
+    isDark: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    const onSkyPhase = (e: Event) => {
+      const detail = (
+        e as CustomEvent<{
+          skyPhase?: "midnight" | "dawn" | "day" | "dusk";
+          isDark?: boolean;
+        }>
+      ).detail;
+      if (detail?.skyPhase !== undefined && detail?.isDark !== undefined) {
+        setSky({ skyPhase: detail.skyPhase, isDark: detail.isDark });
+      }
+    };
+    window.addEventListener("portfolio:sky-phase", onSkyPhase);
+    return () => window.removeEventListener("portfolio:sky-phase", onSkyPhase);
+  }, []);
+
+  return sky;
+}
+
 /**
  * Ambient dotted grain background layer shared across both light and dark modes,
- * plus the centered Spider-Verse background logo toggled with the avatar mask.
+ * soft time-of-day atmospheric top aura, plus the centered Spider-Verse background logo.
  */
 export function ThemeEffects() {
   const maskActive = useMaskActive();
+  const sky = useSkyPhase();
+
+  const getOutsideTint = () => {
+    if (!sky) return "none";
+    const { skyPhase, isDark } = sky;
+    if (isDark) {
+      if (skyPhase === "dawn") {
+        return "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(234, 88, 12, 0.10), rgba(220, 38, 38, 0.05) 42%, rgba(30, 58, 138, 0.08) 74%, transparent 100%)";
+      }
+      if (skyPhase === "dusk") {
+        return "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(249, 115, 22, 0.10), rgba(239, 68, 68, 0.06) 40%, rgba(234, 179, 8, 0.05) 68%, transparent 100%)";
+      }
+      if (skyPhase === "day") {
+        return "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(56, 189, 248, 0.12), rgba(30, 64, 175, 0.10) 55%, transparent 100%)";
+      }
+      return "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(30, 58, 138, 0.18), rgba(15, 23, 42, 0.10) 60%, transparent 100%)";
+    }
+    if (skyPhase === "dawn" || skyPhase === "dusk") {
+      return "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(251, 146, 60, 0.14), rgba(248, 113, 113, 0.08) 40%, rgba(253, 224, 71, 0.08) 70%, transparent 100%)";
+    }
+    if (skyPhase === "midnight") {
+      return "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(30, 58, 138, 0.16), rgba(56, 189, 248, 0.10) 58%, transparent 100%)";
+    }
+    return "radial-gradient(ellipse 90% 55% at 50% 0%, rgba(56, 189, 248, 0.20), rgba(14, 165, 233, 0.08) 58%, transparent 100%)";
+  };
 
   return (
     <>
+      {/* Soft Time-of-Day Top Atmospheric Tint */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-80 transition-[background-image] duration-700"
+        style={{ backgroundImage: getOutsideTint() }}
+      />
+
       {/* Centered Spider-Verse Logo */}
       <div
         aria-hidden="true"

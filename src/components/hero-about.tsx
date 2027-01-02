@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Download, Mail, MapPin } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { CornerWeb, Spider } from "@/components/themes/theme-effects";
+import { InteractiveBanner } from "@/components/banner/InteractiveBanner";
 import { GitHubIcon } from "@/app/components/home/about-me/tech-icons";
 
 export function HeroAbout() {
@@ -22,33 +22,11 @@ export function HeroAbout() {
 
   return (
     <div className="space-y-5">
-      {/* Compact Banner - sits high up with minimal gap */}
-      <div className="relative h-24 sm:h-28 w-full overflow-hidden rounded-2xl border border-border/80 bg-muted">
-        <Image
-          src="/images/hero-sec/banner.png"
-          alt="Profile banner"
-          width={768}
-          height={112}
-          priority
-          className="h-full w-full object-cover"
-        />
-        {/* Easter egg web + hanging spider inside top-right of banner */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
-            showMask ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <CornerWeb className="absolute top-0 right-0 h-20 w-20 sm:h-24 sm:w-24 -scale-x-100 text-white/45" />
-          <div className="animate-spider-sway absolute top-0 right-8 sm:right-11 flex flex-col items-center">
-            <div className="h-7 sm:h-9 w-px bg-white/50" />
-            <Spider className="-mt-1 h-4 w-4 sm:h-5 sm:w-5 text-white/90 rotate-180" />
-          </div>
-        </div>
-      </div>
+      {/* Compact Interactive Weather Banner - sits high up with minimal gap */}
+      <InteractiveBanner autoSyncTheme={false} />
 
       {/* Avatar & Header Details */}
-      <div className="relative px-1 -mt-11 sm:-mt-14 space-y-3.5">
+      <div className="relative z-40 px-1 -mt-11 sm:-mt-14 space-y-3.5 pointer-events-none">
         <div className="flex items-end justify-between gap-3">
           {/* Squircle Avatar (click/tap to toggle mask GIF overlay) */}
           <button
@@ -57,7 +35,7 @@ export function HeroAbout() {
             aria-pressed={showMask}
             aria-label={showMask ? "Remove mask" : "Put mask on"}
             title={showMask ? "Click to remove mask" : "Click to put mask on"}
-            className="relative shrink-0 rounded-[26%] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="pointer-events-auto relative shrink-0 rounded-[26%] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="relative h-20 w-20 sm:h-22 sm:w-22 overflow-hidden rounded-[26%] border-2 border-border/90 bg-muted ring-4 ring-background shadow-sm">
               <Image
@@ -83,7 +61,7 @@ export function HeroAbout() {
           </button>
 
           {/* Top Quick Links & Theme Toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="pointer-events-auto flex items-center gap-2 shrink-0">
             <a
               href="/docs/guganraj-rengaraju-resume.pdf"
               download="Guganraj-Resume.pdf"
@@ -105,7 +83,7 @@ export function HeroAbout() {
         </div>
 
         {/* Name & Title */}
-        <div className="space-y-1">
+        <div className="pointer-events-auto space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-primary">
               Guganraj Rengaraju
@@ -128,7 +106,7 @@ export function HeroAbout() {
         </div>
 
         {/* Minimal Bio with slow highlighter sweep effect */}
-        <p className="text-xs sm:text-sm leading-relaxed text-secondary">
+        <p className="pointer-events-auto text-xs sm:text-sm leading-relaxed text-secondary">
           <span className="highlighter-sweep font-medium text-primary/90">
             DevOps and systems engineer
           </span>{" "}
@@ -145,7 +123,7 @@ export function HeroAbout() {
         </p>
 
         {/* Social Links Row */}
-        <div className="flex flex-wrap items-center gap-2 pt-0.5">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2 pt-0.5">
           <a
             href="https://github.com/mrtuxcoder"
             target="_blank"
