@@ -20,14 +20,14 @@ const projects: Project[] = [
       "Modular Terraform IaC across 2 AZs (2 private EC2s behind AWS ALB), zero-SSH SSM deployments via GitHub Actions, immutable Git-SHA ECR rollbacks, and CloudWatch alarms.",
     tags: ["Terraform", "AWS (ALB & EC2)", "Docker", "GitHub Actions", "SSM"],
     liveUrl: "https://www.guidra.tech",
-    caseStudyUrl: "https://notes.guganraj.me/case-study/guidra-aws",
+    caseStudyUrl: "https://notes.mrtuxcoder.dev/case-study/guidra-aws",
   },
   {
     title: "Chronicle",
     description:
       "Self-hosted publishing platform containerized with Docker Compose, automated multi-arch image builds via GitHub Actions & GHCR, and reverse-proxied with Nginx.",
     tags: ["Docker Compose", "GitHub Actions", "Nginx", "Node.js", "MongoDB"],
-    caseStudyUrl: "https://notes.guganraj.me/case-study/chronicle",
+    caseStudyUrl: "https://notes.mrtuxcoder.dev/case-study/chronicle",
     repoUrl: "https://github.com/mrtuxcoder/chronicle",
   },
   {
@@ -35,7 +35,7 @@ const projects: Project[] = [
     description:
       "Self-hosted private LAN file-sharing infrastructure with automated Bash installer, containerized frontend & backend, and pre-built GHCR image distribution.",
     tags: ["Docker Compose", "Linux", "Nginx", "GHCR", "Bash"],
-    caseStudyUrl: "https://notes.guganraj.me/case-study/lanbox",
+    caseStudyUrl: "https://notes.mrtuxcoder.dev/case-study/lanbox",
     repoUrl: "https://github.com/mrtuxcoder/LANBox",
   },
   {
@@ -104,7 +104,7 @@ export function FeaturedProjects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-secondary/70 hover:text-primary transition-colors"
-                      title="Read Case Study (notes.guganraj.me)"
+                      title="Read Case Study (notes.mrtuxcoder.dev)"
                       aria-label={`${project.title} Case Study`}
                     >
                       <FileText className="h-3.5 w-3.5" />

@@ -16,13 +16,13 @@ const Header = () => {
             <Terminal className="h-3.5 w-3.5" />
           </span>
           <span className="font-semibold tracking-tight text-xs sm:text-sm">
-            guganraj.me
+            mrtuxcoder.dev
           </span>
         </Link>
 
         <div className="flex items-center gap-3">
           <a
-            href="https://notes.guganraj.me"
+            href="https://notes.mrtuxcoder.dev"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs sm:text-sm font-medium text-secondary hover:text-primary transition-colors"

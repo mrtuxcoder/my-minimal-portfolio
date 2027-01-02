@@ -159,7 +159,7 @@ const HeroSection = () => {
                                     <span>Resume</span>
                                 </a>
                                 <a
-                                    href="https://notes.guganraj.me"
+                                    href="https://notes.mrtuxcoder.dev"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Notes & Writing"

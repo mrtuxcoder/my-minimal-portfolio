@@ -7,7 +7,7 @@ import { ThemeEffects } from "@/components/themes/theme-effects";
 import { THEME_IDS, THEME_STORAGE_KEY } from "@/lib/themes";
 import Footer from "./components/layout/footer";
 
-const siteUrl = "https://www.guganraj.me";
+const siteUrl = "https://www.mrtuxcoder.dev";
 const openGraphImageUrl = `${siteUrl}/images/favicon/OG.png`;
 const profileImageUrl = `${siteUrl}/images/guganraj-rengaraju.jpeg`;
 
@@ -122,7 +122,7 @@ const personStructuredData = {
         "https://www.linkedin.com/in/guganraj-rengaraju",
         "https://github.com/mrtuxcoder",
         "https://x.com/mrtuxcoder",
-        "https://notes.guganraj.me",
+        "https://notes.mrtuxcoder.dev",
       ],
 
       mainEntityOfPage: {

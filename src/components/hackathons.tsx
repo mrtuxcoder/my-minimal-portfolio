@@ -22,7 +22,7 @@ const hackathons: HackathonEntry[] = [
     summary:
       "Telegram SRE war-room powered by Switch AI & Gemini — monitors AWS ALB health, diagnoses CloudWatch logs, and gates SSM container restarts behind explicit human approval.",
     repoUrl: "https://github.com/mrtuxcoder/OpsRoom",
-    blogUrl: "https://notes.guganraj.me/blogs/opsroom/",
+    blogUrl: "https://notes.mrtuxcoder.dev/blogs/opsroom/",
     certificateUrl: "https://www.wemakedevs.org/certificates/NSYXZCKFT4",
   },
 ];

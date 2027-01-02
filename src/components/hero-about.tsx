@@ -93,7 +93,7 @@ export function HeroAbout() {
               <span>Resume</span>
             </a>
             <a
-              href="https://notes.guganraj.me"
+              href="https://notes.mrtuxcoder.dev"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-primary hover:bg-muted/80 transition-colors"
